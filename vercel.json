@@ -1,0 +1,9 @@
+{
+  "redirects": [
+    {
+      "source": "/",
+      "destination": "/HALAB.html",
+      "permanent": false
+    }
+  ]
+}

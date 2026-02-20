@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Commandes – Hook Art LAB</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Lato:wght@300;400;700&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="commandes.css" />
+  <link rel="stylesheet" href="bootstrap.min.css">
+  <link rel="stylesheet" href="bootstrap.css">
+</head>
+<body>
+
+<!-- ===== HEADER ===== -->
+<header>
+  <div class="logo">
+    <svg width="120" height="50" viewBox="0 0 120 50" aria-label="Hook Art LAB">
+      <text y="30" font-family="'Playfair Display', serif" font-size="18" font-weight="900" fill="white">Hook Art</text>
+      <text y="46" font-family="'Playfair Display', serif" font-size="12" font-weight="700" fill="#c9a84c">LAB</text>
+    </svg>
+  </div>
+  <nav>
+    <a href="HALAB.html">Accueil</a>
+    <a href="apropos.html">À propos</a>
+    <a href="commandes.html" class="active">Commandes</a>
+    <a href="#">Nos œuvres</a>
+  </nav>
+</header>
+
+<!-- ===== PAGE HERO ===== -->
+<div class="page-hero">
+  <h1>✦ Passer une Commande</h1>
+  <p>Suivez les étapes pour nous décrire votre projet. Nous vous recontactons sous 24h.</p>
+</div>
+
+<!-- ===== STEPS BAR ===== -->
+<div class="steps-bar" id="stepsBar">
+  <div class="step active" id="s1"><div class="step-num">1</div> Catégorie</div>
+  <div class="step"        id="s2"><div class="step-num">2</div> Modèle</div>
+  <div class="step"        id="s3"><div class="step-num">3</div> Détails</div>
+  <div class="step"        id="s4"><div class="step-num">4</div> Confirmation</div>
+</div>
+
+<!-- ===== MAIN CONTENT ===== -->
+<div class="order-container">
+
+  <!-- SUCCESS -->
+  <div class="success-screen" id="successScreen">
+    <div class="success-icon">🎉</div>
+    <h2>Commande envoyée !</h2>
+    <p>Merci pour votre confiance. Nous allons étudier votre commande et vous recontacter dans les 24 heures.</p>
+    <a href="HALAB.html" class="btn-home">Retour à l'accueil</a>
+  </div>
+
+  <!-- STEP 1 : CATÉGORIE -->
+  <div class="form-panel active" id="panel1">
+    <div class="step-indicator">ÉTAPE 1 / 4</div>
+    <h2 class="panel-title">Quelle catégorie vous intéresse ?</h2>
+    <p class="panel-subtitle">Sélectionnez une catégorie pour démarrer votre commande.</p>
+
+    <div class="category-grid">
+      <div class="category-card" onclick="selectCategory(this, 'vêtements')">
+        <span class="icon">👗</span>
+        <h3>Vêtements</h3>
+        <p>Cardigans, tops, ponchos et tenues au crochet faites main</p>
+      </div>
+      <div class="category-card" onclick="selectCategory(this, 'accessoires')">
+        <span class="icon">👜</span>
+        <h3>Accessoires</h3>
+        <p>Sacs, bonnets, écharpes et petits accessoires tendance</p>
+      </div>
+      <div class="category-card" onclick="selectCategory(this, 'personnalisée')">
+        <span class="icon">✨</span>
+        <h3>Commande Personnalisée</h3>
+        <p>Votre idée, notre savoir-faire. Décrivez votre projet unique</p>
+      </div>
+    </div>
+
+    <div class="btn-nav">
+      <span></span>
+      <button class="btn-next" onclick="nextStep(2)">Suivant →</button>
+    </div>
+  </div>
+
+  <!-- STEP 2 : MODÈLE -->
+  <div class="form-panel" id="panel2">
+    <div class="step-indicator">ÉTAPE 2 / 4</div>
+    <h2 class="panel-title">Choisissez un modèle</h2>
+    <p class="panel-subtitle">Sélectionnez le modèle souhaité parmi les options disponibles.</p>
+
+    <div class="product-options" id="productOptions">
+      <!-- rempli dynamiquement via JS -->
+    </div>
+
+    <div class="btn-nav">
+      <button class="btn-back" onclick="nextStep(1)">← Retour</button>
+      <button class="btn-next" onclick="nextStep(3)">Suivant →</button>
+    </div>
+  </div>
+
+  <!-- STEP 3 : DÉTAILS -->
+  <div class="form-panel" id="panel3">
+    <div class="step-indicator">ÉTAPE 3 / 4</div>
+    <h2 class="panel-title">Vos préférences &amp; coordonnées</h2>
+    <p class="panel-subtitle">Précisez vos choix et laissez-nous vos informations de contact.</p>
+
+    <div class="form-section-title">🎨 Personnalisation</div>
+
+    <div class="form-group">
+      <label>Couleur(s) souhaitée(s)</label>
+      <div class="color-grid">
+        <div class="color-swatch selected" style="background: #7a0e25;" title="Bordeaux"  onclick="toggleColor(this)"></div>
+        <div class="color-swatch"          style="background: #c9a84c;" title="Doré"      onclick="toggleColor(this)"></div>
+        <div class="color-swatch"          style="background: #2c5f2e;" title="Vert forêt" onclick="toggleColor(this)"></div>
+        <div class="color-swatch"          style="background: #1a3a5c;" title="Marine"    onclick="toggleColor(this)"></div>
+        <div class="color-swatch"          style="background: #f5deb3;" title="Caramel"   onclick="toggleColor(this)"></div>
+        <div class="color-swatch"          style="background: #e8b4b8;" title="Rose"      onclick="toggleColor(this)"></div>
+        <div class="color-swatch"          style="background: #f5f5f0; outline: 2px solid #ccc;" title="Crème" onclick="toggleColor(this)"></div>
+        <div class="color-swatch"          style="background: #2a2a2a;" title="Noir"      onclick="toggleColor(this)"></div>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label>Taille</label>
+      <div class="size-grid">
+        <div class="size-btn"          onclick="selectSize(this)">XS</div>
+        <div class="size-btn"          onclick="selectSize(this)">S</div>
+        <div class="size-btn selected" onclick="selectSize(this)">M</div>
+        <div class="size-btn"          onclick="selectSize(this)">L</div>
+        <div class="size-btn"          onclick="selectSize(this)">XL</div>
+        <div class="size-btn"          onclick="selectSize(this)">Sur mesure</div>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label>Précisions supplémentaires</label>
+      <textarea id="precisions" placeholder="Décrivez toute autre préférence : motif particulier, urgence, occasion spéciale, message à broder…"></textarea>
+    </div>
+
+    <div class="form-section-title">👤 Vos coordonnées</div>
+
+    <div class="form-row">
+      <div class="form-group">
+        <label>Prénom *</label>
+        <input type="text" id="prenom" placeholder="Votre prénom" />
+      </div>
+      <div class="form-group">
+        <label>Nom *</label>
+        <input type="text" id="nom" placeholder="Votre nom" />
+      </div>
+    </div>
+
+    <div class="form-row">
+      <div class="form-group">
+        <label>Téléphone / WhatsApp *</label>
+        <input type="tel" id="tel" placeholder="+228 XX XX XX XX" />
+      </div>
+      <div class="form-group">
+        <label>Email</label>
+        <input type="email" id="email" placeholder="votre@email.com" />
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label>Ville / Quartier</label>
+      <input type="text" id="ville" placeholder="Ex : Lomé, Tokoin…" />
+    </div>
+
+    <div class="btn-nav">
+      <button class="btn-back" onclick="nextStep(2)">← Retour</button>
+      <button class="btn-next" onclick="nextStep(4)">Aperçu →</button>
+    </div>
+  </div>
+
+  <!-- STEP 4 : CONFIRMATION -->
+  <div class="form-panel" id="panel4">
+    <div class="step-indicator">ÉTAPE 4 / 4</div>
+    <h2 class="panel-title">Récapitulatif de votre commande</h2>
+    <p class="panel-subtitle">Vérifiez vos informations avant de confirmer.</p>
+
+    <div class="summary-card">
+      <div class="summary-header">📋 Détails de la commande</div>
+      <div class="summary-body">
+        <div class="summary-row">
+          <div class="summary-label">Catégorie</div>
+          <div class="summary-value" id="sum-cat">—</div>
+        </div>
+        <div class="summary-row">
+          <div class="summary-label">Modèle</div>
+          <div class="summary-value" id="sum-model">—</div>
+        </div>
+        <div class="summary-row">
+          <div class="summary-label">Client</div>
+          <div class="summary-value" id="sum-client">—</div>
+        </div>
+        <div class="summary-row">
+          <div class="summary-label">Contact</div>
+          <div class="summary-value" id="sum-contact">—</div>
+        </div>
+        <div class="summary-row">
+          <div class="summary-label">Taille</div>
+          <div class="summary-value" id="sum-size">M</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="summary-total">
+      <div class="label">Estimation de départ</div>
+      <div class="amount" id="sum-price">Sur devis</div>
+    </div>
+
+    <div class="notice">
+      ℹ️
+      <span>Le prix final sera confirmé après étude de votre demande. Nous vous contactons sous <strong>24h</strong> via WhatsApp ou email.</span>
+    </div>
+
+    <div class="btn-nav">
+      <button class="btn-back" onclick="nextStep(3)">← Modifier</button>
+      <button class="btn-submit" onclick="submitOrder()">✦ Confirmer ma commande</button>
+    </div>
+  </div>
+
+</div><!-- /order-container -->
+
+
+<!-- ===== GALERIE INSPIRATION ===== -->
+<section class="galerie-section">
+  <div class="galerie-header">
+    <span class="galerie-eyebrow">&#10022; Id&eacute;es de commandes personnalis&eacute;es</span>
+    <h2>Inspirez-vous de nos cr&eacute;ations</h2>
+    <p>Chacune de ces pi&egrave;ces peut &ecirc;tre reproduite ou adapt&eacute;e selon vos envies. Cliquez sur une photo pour l&rsquo;agrandir, puis commandez une pi&egrave;ce similaire.</p>
+    <div class="galerie-divider"></div>
+  </div>
+
+  <div class="masonry-grid">
+
+    <div class="masonry-item tall">
+      <a href="https://www.pinterest.com/search/pins/?q=cardigan+crochet+femme+boheme" target="_blank" rel="noopener noreferrer" class="masonry-pinterest-link" title="Voir plus sur Pinterest">
+        <img src="cardigan.jpg" alt="Cardigan boheme crochet" loading="lazy"/>
+        <div class="masonry-overlay">
+          <div class="masonry-tag">Cardigan boh&egrave;me</div>
+          <div class="masonry-actions">
+            <span class="masonry-pinterest-badge">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="white"><path d="M12 0C5.373 0 0 5.373 0 12c0 5.084 3.163 9.426 7.627 11.174-.105-.949-.2-2.405.042-3.441.218-.937 1.407-5.965 1.407-5.965s-.359-.719-.359-1.782c0-1.668.967-2.914 2.171-2.914 1.023 0 1.518.769 1.518 1.69 0 1.029-.655 2.568-.994 3.995-.283 1.194.599 2.169 1.777 2.169 2.133 0 3.772-2.249 3.772-5.495 0-2.873-2.064-4.882-5.012-4.882-3.414 0-5.418 2.561-5.418 5.207 0 1.031.397 2.138.893 2.738a.36.36 0 0 1 .083.345l-.333 1.36c-.053.22-.174.267-.402.161-1.499-.698-2.436-2.889-2.436-4.649 0-3.785 2.75-7.262 7.929-7.262 4.163 0 7.398 2.967 7.398 6.931 0 4.136-2.607 7.464-6.227 7.464-1.216 0-2.359-.632-2.75-1.378l-.748 2.853c-.271 1.043-1.002 2.35-1.492 3.146C9.57 23.812 10.763 24 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0z"/></svg>
+              Voir sur Pinterest
+            </span>
+            <a href="#" onclick="event.preventDefault(); event.stopPropagation(); preselectOrder('v&ecirc;tements','Cardigan Boh&egrave;me');" class="masonry-btn">Commander similaire</a>
+          </div>
+        </div>
+      </a>
+    </div>
+
+    <div class="masonry-item">
+      <a href="https://www.pinterest.com/search/pins/?q=top+crochet+filet+femme+ete" target="_blank" rel="noopener noreferrer" class="masonry-pinterest-link" title="Voir plus sur Pinterest">
+        <img src="Crotchet flower top.jpg" alt="Top crochet femme" loading="lazy"/>
+        <div class="masonry-overlay">
+          <div class="masonry-tag">Top filet d&rsquo;&eacute;t&eacute;</div>
+          <div class="masonry-actions">
+            <span class="masonry-pinterest-badge">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="white"><path d="M12 0C5.373 0 0 5.373 0 12c0 5.084 3.163 9.426 7.627 11.174-.105-.949-.2-2.405.042-3.441.218-.937 1.407-5.965 1.407-5.965s-.359-.719-.359-1.782c0-1.668.967-2.914 2.171-2.914 1.023 0 1.518.769 1.518 1.69 0 1.029-.655 2.568-.994 3.995-.283 1.194.599 2.169 1.777 2.169 2.133 0 3.772-2.249 3.772-5.495 0-2.873-2.064-4.882-5.012-4.882-3.414 0-5.418 2.561-5.418 5.207 0 1.031.397 2.138.893 2.738a.36.36 0 0 1 .083.345l-.333 1.36c-.053.22-.174.267-.402.161-1.499-.698-2.436-2.889-2.436-4.649 0-3.785 2.75-7.262 7.929-7.262 4.163 0 7.398 2.967 7.398 6.931 0 4.136-2.607 7.464-6.227 7.464-1.216 0-2.359-.632-2.75-1.378l-.748 2.853c-.271 1.043-1.002 2.35-1.492 3.146C9.57 23.812 10.763 24 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0z"/></svg>
+              Voir sur Pinterest
+            </span>
+            <a href="#" onclick="event.preventDefault(); event.stopPropagation(); preselectOrder('v&ecirc;tements','Top Filet');" class="masonry-btn">Commander similaire</a>
+          </div>
+        </div>
+      </a>
+    </div>
+
+    <div class="masonry-item">
+      <a href="https://www.pinterest.com/search/pins/?q=sac+tote+crochet+fait+main" target="_blank" rel="noopener noreferrer" class="masonry-pinterest-link" title="Voir plus sur Pinterest">
+        <img src="sac bohème.jpg" alt="Sac crochet" loading="lazy"/>
+        <div class="masonry-overlay">
+          <div class="masonry-tag">Sac tote boh&egrave;me</div>
+          <div class="masonry-actions">
+            <span class="masonry-pinterest-badge">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="white"><path d="M12 0C5.373 0 0 5.373 0 12c0 5.084 3.163 9.426 7.627 11.174-.105-.949-.2-2.405.042-3.441.218-.937 1.407-5.965 1.407-5.965s-.359-.719-.359-1.782c0-1.668.967-2.914 2.171-2.914 1.023 0 1.518.769 1.518 1.69 0 1.029-.655 2.568-.994 3.995-.283 1.194.599 2.169 1.777 2.169 2.133 0 3.772-2.249 3.772-5.495 0-2.873-2.064-4.882-5.012-4.882-3.414 0-5.418 2.561-5.418 5.207 0 1.031.397 2.138.893 2.738a.36.36 0 0 1 .083.345l-.333 1.36c-.053.22-.174.267-.402.161-1.499-.698-2.436-2.889-2.436-4.649 0-3.785 2.75-7.262 7.929-7.262 4.163 0 7.398 2.967 7.398 6.931 0 4.136-2.607 7.464-6.227 7.464-1.216 0-2.359-.632-2.75-1.378l-.748 2.853c-.271 1.043-1.002 2.35-1.492 3.146C9.57 23.812 10.763 24 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0z"/></svg>
+              Voir sur Pinterest
+            </span>
+            <a href="#" onclick="event.preventDefault(); event.stopPropagation(); preselectOrder('accessoires','Sac Tote Boh&egrave;me');" class="masonry-btn">Commander similaire</a>
+          </div>
+        </div>
+      </a>
+    </div>
+
+    <div class="masonry-item tall">
+      <a href="https://www.pinterest.com/search/pins/?q=robe+crochet+ete+femme+sur+mesure" target="_blank" rel="noopener noreferrer" class="masonry-pinterest-link" title="Voir plus sur Pinterest">
+        <img src="robe sur mesure .jpg" alt="Robe crochet ete" loading="lazy"/>
+        <div class="masonry-overlay">
+          <div class="masonry-tag">Robe d&rsquo;&eacute;t&eacute; sur mesure</div>
+          <div class="masonry-actions">
+            <span class="masonry-pinterest-badge">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="white"><path d="M12 0C5.373 0 0 5.373 0 12c0 5.084 3.163 9.426 7.627 11.174-.105-.949-.2-2.405.042-3.441.218-.937 1.407-5.965 1.407-5.965s-.359-.719-.359-1.782c0-1.668.967-2.914 2.171-2.914 1.023 0 1.518.769 1.518 1.69 0 1.029-.655 2.568-.994 3.995-.283 1.194.599 2.169 1.777 2.169 2.133 0 3.772-2.249 3.772-5.495 0-2.873-2.064-4.882-5.012-4.882-3.414 0-5.418 2.561-5.418 5.207 0 1.031.397 2.138.893 2.738a.36.36 0 0 1 .083.345l-.333 1.36c-.053.22-.174.267-.402.161-1.499-.698-2.436-2.889-2.436-4.649 0-3.785 2.75-7.262 7.929-7.262 4.163 0 7.398 2.967 7.398 6.931 0 4.136-2.607 7.464-6.227 7.464-1.216 0-2.359-.632-2.75-1.378l-.748 2.853c-.271 1.043-1.002 2.35-1.492 3.146C9.57 23.812 10.763 24 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0z"/></svg>
+              Voir sur Pinterest
+            </span>
+            <a href="#" onclick="event.preventDefault(); event.stopPropagation(); preselectOrder('personnalis&eacute;e','Cr&eacute;ation Sur Mesure');" class="masonry-btn">Commander similaire</a>
+          </div>
+        </div>
+      </a>
+    </div>
+
+    <div class="masonry-item tall">
+      <a href="https://www.pinterest.com/search/pins/?q=poncho+crochet+femme+elegant" target="_blank" rel="noopener noreferrer" class="masonry-pinterest-link" title="Voir plus sur Pinterest">
+        <img src="poncho1.jpg" alt="Poncho crochet" loading="lazy"/>
+        <div class="masonry-overlay">
+          <div class="masonry-tag">Poncho &eacute;l&eacute;gant</div>
+          <div class="masonry-actions">
+            <span class="masonry-pinterest-badge">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="white"><path d="M12 0C5.373 0 0 5.373 0 12c0 5.084 3.163 9.426 7.627 11.174-.105-.949-.2-2.405.042-3.441.218-.937 1.407-5.965 1.407-5.965s-.359-.719-.359-1.782c0-1.668.967-2.914 2.171-2.914 1.023 0 1.518.769 1.518 1.69 0 1.029-.655 2.568-.994 3.995-.283 1.194.599 2.169 1.777 2.169 2.133 0 3.772-2.249 3.772-5.495 0-2.873-2.064-4.882-5.012-4.882-3.414 0-5.418 2.561-5.418 5.207 0 1.031.397 2.138.893 2.738a.36.36 0 0 1 .083.345l-.333 1.36c-.053.22-.174.267-.402.161-1.499-.698-2.436-2.889-2.436-4.649 0-3.785 2.75-7.262 7.929-7.262 4.163 0 7.398 2.967 7.398 6.931 0 4.136-2.607 7.464-6.227 7.464-1.216 0-2.359-.632-2.75-1.378l-.748 2.853c-.271 1.043-1.002 2.35-1.492 3.146C9.57 23.812 10.763 24 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0z"/></svg>
+              Voir sur Pinterest
+            </span>
+            <a href="#" onclick="event.preventDefault(); event.stopPropagation(); preselectOrder('v&ecirc;tements','Poncho &Eacute;l&eacute;gant');" class="masonry-btn">Commander similaire</a>
+          </div>
+        </div>
+      </a>
+    </div>
+
+    <div class="masonry-item tall">
+      <a href="https://www.pinterest.com/search/pins/?q=ensemble+coordonne+crochet+femme" target="_blank" rel="noopener noreferrer" class="masonry-pinterest-link" title="Voir plus sur Pinterest">
+        <img src="ensemble.jpg" alt="Ensemble coordonne crochet" loading="lazy"/>
+        <div class="masonry-overlay">
+          <div class="masonry-tag">Ensemble coordonn&eacute;</div>
+          <div class="masonry-actions">
+            <span class="masonry-pinterest-badge">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="white"><path d="M12 0C5.373 0 0 5.373 0 12c0 5.084 3.163 9.426 7.627 11.174-.105-.949-.2-2.405.042-3.441.218-.937 1.407-5.965 1.407-5.965s-.359-.719-.359-1.782c0-1.668.967-2.914 2.171-2.914 1.023 0 1.518.769 1.518 1.69 0 1.029-.655 2.568-.994 3.995-.283 1.194.599 2.169 1.777 2.169 2.133 0 3.772-2.249 3.772-5.495 0-2.873-2.064-4.882-5.012-4.882-3.414 0-5.418 2.561-5.418 5.207 0 1.031.397 2.138.893 2.738a.36.36 0 0 1 .083.345l-.333 1.36c-.053.22-.174.267-.402.161-1.499-.698-2.436-2.889-2.436-4.649 0-3.785 2.75-7.262 7.929-7.262 4.163 0 7.398 2.967 7.398 6.931 0 4.136-2.607 7.464-6.227 7.464-1.216 0-2.359-.632-2.75-1.378l-.748 2.853c-.271 1.043-1.002 2.35-1.492 3.146C9.57 23.812 10.763 24 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0z"/></svg>
+              Voir sur Pinterest
+            </span>
+            <a href="#" onclick="event.preventDefault(); event.stopPropagation(); preselectOrder('personnalis&eacute;e','Cr&eacute;ation Sur Mesure');" class="masonry-btn">Commander similaire</a>
+          </div>
+        </div>
+      </a>
+    </div>
+
+    <div class="masonry-item tall">
+      <a href="https://www.pinterest.com/search/pins/?q=veste+crochet+femme+tendance" target="_blank" rel="noopener noreferrer" class="masonry-pinterest-link" title="Voir plus sur Pinterest">
+        <img src="https://images.unsplash.com/photo-1434389677669-e08b4cac3105?w=600&q=80" alt="Veste crochet mode" loading="lazy"/>
+        <div class="masonry-overlay">
+          <div class="masonry-tag">Veste crochet</div>
+          <div class="masonry-actions">
+            <span class="masonry-pinterest-badge">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="white"><path d="M12 0C5.373 0 0 5.373 0 12c0 5.084 3.163 9.426 7.627 11.174-.105-.949-.2-2.405.042-3.441.218-.937 1.407-5.965 1.407-5.965s-.359-.719-.359-1.782c0-1.668.967-2.914 2.171-2.914 1.023 0 1.518.769 1.518 1.69 0 1.029-.655 2.568-.994 3.995-.283 1.194.599 2.169 1.777 2.169 2.133 0 3.772-2.249 3.772-5.495 0-2.873-2.064-4.882-5.012-4.882-3.414 0-5.418 2.561-5.418 5.207 0 1.031.397 2.138.893 2.738a.36.36 0 0 1 .083.345l-.333 1.36c-.053.22-.174.267-.402.161-1.499-.698-2.436-2.889-2.436-4.649 0-3.785 2.75-7.262 7.929-7.262 4.163 0 7.398 2.967 7.398 6.931 0 4.136-2.607 7.464-6.227 7.464-1.216 0-2.359-.632-2.75-1.378l-.748 2.853c-.271 1.043-1.002 2.35-1.492 3.146C9.57 23.812 10.763 24 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0z"/></svg>
+              Voir sur Pinterest
+            </span>
+            <a href="#" onclick="event.preventDefault(); event.stopPropagation(); preselectOrder('v&ecirc;tements','Cardigan Boh&egrave;me');" class="masonry-btn">Commander similaire</a>
+          </div>
+        </div>
+      </a>
+    </div>
+
+    <div class="masonry-item">
+      <a href="https://www.pinterest.com/search/pins/?q=bonnet+crochet+laine+tendance" target="_blank" rel="noopener noreferrer" class="masonry-pinterest-link" title="Voir plus sur Pinterest">
+        <img src="bonnet tendance.jpg" alt="Bonnet crochet" loading="lazy"/>
+        <div class="masonry-overlay">
+          <div class="masonry-tag">Bonnet tendance</div>
+          <div class="masonry-actions">
+            <span class="masonry-pinterest-badge">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="white"><path d="M12 0C5.373 0 0 5.373 0 12c0 5.084 3.163 9.426 7.627 11.174-.105-.949-.2-2.405.042-3.441.218-.937 1.407-5.965 1.407-5.965s-.359-.719-.359-1.782c0-1.668.967-2.914 2.171-2.914 1.023 0 1.518.769 1.518 1.69 0 1.029-.655 2.568-.994 3.995-.283 1.194.599 2.169 1.777 2.169 2.133 0 3.772-2.249 3.772-5.495 0-2.873-2.064-4.882-5.012-4.882-3.414 0-5.418 2.561-5.418 5.207 0 1.031.397 2.138.893 2.738a.36.36 0 0 1 .083.345l-.333 1.36c-.053.22-.174.267-.402.161-1.499-.698-2.436-2.889-2.436-4.649 0-3.785 2.75-7.262 7.929-7.262 4.163 0 7.398 2.967 7.398 6.931 0 4.136-2.607 7.464-6.227 7.464-1.216 0-2.359-.632-2.75-1.378l-.748 2.853c-.271 1.043-1.002 2.35-1.492 3.146C9.57 23.812 10.763 24 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0z"/></svg>
+              Voir sur Pinterest
+            </span>
+            <a href="#" onclick="event.preventDefault(); event.stopPropagation(); preselectOrder('accessoires','Bonnet Tendance');" class="masonry-btn">Commander similaire</a>
+          </div>
+        </div>
+      </a>
+    </div>
+
+    <div class="masonry-item">
+      <a href="https://www.pinterest.com/search/pins/?q=mini+sac+bandouliere+crochet" target="_blank" rel="noopener noreferrer" class="masonry-pinterest-link" title="Voir plus sur Pinterest">
+        <img src="Handmade crochet mini handbag with a case for airpods.jpg" alt="Mini sac crochet" loading="lazy"/>
+        <div class="masonry-overlay">
+          <div class="masonry-tag">Mini sac bandouli&egrave;re</div>
+          <div class="masonry-actions">
+            <span class="masonry-pinterest-badge">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="white"><path d="M12 0C5.373 0 0 5.373 0 12c0 5.084 3.163 9.426 7.627 11.174-.105-.949-.2-2.405.042-3.441.218-.937 1.407-5.965 1.407-5.965s-.359-.719-.359-1.782c0-1.668.967-2.914 2.171-2.914 1.023 0 1.518.769 1.518 1.69 0 1.029-.655 2.568-.994 3.995-.283 1.194.599 2.169 1.777 2.169 2.133 0 3.772-2.249 3.772-5.495 0-2.873-2.064-4.882-5.012-4.882-3.414 0-5.418 2.561-5.418 5.207 0 1.031.397 2.138.893 2.738a.36.36 0 0 1 .083.345l-.333 1.36c-.053.22-.174.267-.402.161-1.499-.698-2.436-2.889-2.436-4.649 0-3.785 2.75-7.262 7.929-7.262 4.163 0 7.398 2.967 7.398 6.931 0 4.136-2.607 7.464-6.227 7.464-1.216 0-2.359-.632-2.75-1.378l-.748 2.853c-.271 1.043-1.002 2.35-1.492 3.146C9.57 23.812 10.763 24 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0z"/></svg>
+              Voir sur Pinterest
+            </span>
+            <a href="#" onclick="event.preventDefault(); event.stopPropagation(); preselectOrder('accessoires','Mini Sac Bandouli&egrave;re');" class="masonry-btn">Commander similaire</a>
+          </div>
+        </div>
+      </a>
+    </div>
+
+    <div class="masonry-item">
+      <a href="https://www.pinterest.com/search/pins/?q=cadeau+crochet+personnalise+fait+main" target="_blank" rel="noopener noreferrer" class="masonry-pinterest-link" title="Voir plus sur Pinterest">
+        <img src="cadeau personnalisé.jpg" alt="Creation crochet personnalisee" loading="lazy"/>
+        <div class="masonry-overlay">
+          <div class="masonry-tag">Cadeau personnalis&eacute;</div>
+          <div class="masonry-actions">
+            <span class="masonry-pinterest-badge">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="white"><path d="M12 0C5.373 0 0 5.373 0 12c0 5.084 3.163 9.426 7.627 11.174-.105-.949-.2-2.405.042-3.441.218-.937 1.407-5.965 1.407-5.965s-.359-.719-.359-1.782c0-1.668.967-2.914 2.171-2.914 1.023 0 1.518.769 1.518 1.69 0 1.029-.655 2.568-.994 3.995-.283 1.194.599 2.169 1.777 2.169 2.133 0 3.772-2.249 3.772-5.495 0-2.873-2.064-4.882-5.012-4.882-3.414 0-5.418 2.561-5.418 5.207 0 1.031.397 2.138.893 2.738a.36.36 0 0 1 .083.345l-.333 1.36c-.053.22-.174.267-.402.161-1.499-.698-2.436-2.889-2.436-4.649 0-3.785 2.75-7.262 7.929-7.262 4.163 0 7.398 2.967 7.398 6.931 0 4.136-2.607 7.464-6.227 7.464-1.216 0-2.359-.632-2.75-1.378l-.748 2.853c-.271 1.043-1.002 2.35-1.492 3.146C9.57 23.812 10.763 24 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0z"/></svg>
+              Voir sur Pinterest
+            </span>
+            <a href="#" onclick="event.preventDefault(); event.stopPropagation(); preselectOrder('personnalis&eacute;e','Cadeau Personnalis&eacute;');" class="masonry-btn">Commander similaire</a>
+          </div>
+        </div>
+      </a>
+    </div>
+
+  </div>
+
+  <div class="galerie-cta">
+    <p>Vous avez une autre id&eacute;e en t&ecirc;te ?</p>
+    <a href="#" onclick="window.scrollTo({top:0,behavior:'smooth'}); return false;" class="btn-galerie-cta">&#10022; Passer une commande personnalis&eacute;e</a>
+  </div>
+
+</section>
+
+<!-- LIGHTBOX -->
+<div class="lightbox" id="lightbox" onclick="closeLightbox()">
+  <button class="lightbox-close" onclick="closeLightbox()">&#10005;</button>
+  <button class="lightbox-prev" onclick="event.stopPropagation(); moveLight(-1)">&#8249;</button>
+  <img id="lightboxImg" src="" alt="" onclick="event.stopPropagation()"/>
+  <button class="lightbox-next" onclick="event.stopPropagation(); moveLight(1)">&#8250;</button>
+</div>
+
+<!-- ===== FOOTER ===== -->
+<footer>
+  <svg width="100" height="44" viewBox="0 0 100 44" aria-label="Hook Art LAB">
+    <text y="26" font-family="'Playfair Display', serif" font-size="16" font-weight="900" fill="white">Hook Art</text>
+    <text y="40" font-family="'Playfair Display', serif" font-size="11" font-weight="700" fill="#c9a84c">LAB</text>
+  </svg>
+  <div class="footer-links">
+    <div class="footer-bar"></div>
+    <div class="footer-bar"></div>
+    <div class="footer-bar"></div>
+  </div>
+  <p>Copyright &copy; 2026</p>
+</footer>
+
+<!-- ===== JAVASCRIPT ===== -->
+<script>
+  /* ---- Catalogue data ---- */
+  const catalog = {
+    'vêtements': [
+      { icon: '🧥', name: 'Cardigan Bohème',   desc: 'Cardigan long au crochet, style bohème chic',       price: '85 000 FCFA' },
+      { icon: '👚', name: "Top Filet d'Été",   desc: 'Top léger en point filet, personnalisable',           price: '45 000 FCFA' },
+      { icon: '🧣', name: 'Poncho Élégant',    desc: 'Poncho en laine douce, chaud et élégant',             price: '60 000 FCFA' },
+    ],
+    'accessoires': [
+      { icon: '👜', name: 'Sac Tote Bohème',        desc: 'Grand sac en coton naturel, robuste et stylé',  price: '35 000 FCFA' },
+      { icon: '🎩', name: 'Bonnet Tendance',         desc: 'Bonnet en laine mérinos, disponible en 8 coloris', price: '18 000 FCFA' },
+      { icon: '💼', name: 'Mini Sac Bandoulière',    desc: 'Petit sac élégant pour vos sorties',            price: '28 000 FCFA' },
+    ],
+    'personnalisée': [
+      { icon: '🎨', name: 'Création Sur Mesure',  desc: 'Votre vision, notre savoir-faire. Modèle, couleur, taille au choix', price: 'Sur devis' },
+      { icon: '💝', name: 'Cadeau Personnalisé',  desc: 'Pièce unique avec message brodé ou couleur spéciale',                price: 'Sur devis' },
+    ],
+  };
+
+  /* ---- State ---- */
+  const state = { category: '', model: '', price: '' };
+
+  /* ---- Step navigation ---- */
+  function nextStep(step) {
+    if (step === 2 && !state.category) { alert('Veuillez sélectionner une catégorie.'); return; }
+    if (step === 3 && !state.model)    { alert('Veuillez choisir un modèle.'); return; }
+    if (step === 4) {
+      const prenom = document.getElementById('prenom').value.trim();
+      const tel    = document.getElementById('tel').value.trim();
+      if (!prenom || !tel) { alert('Veuillez renseigner votre prénom et votre numéro de téléphone.'); return; }
+      fillSummary(prenom, tel);
+    }
+
+    /* hide all panels */
+    document.querySelectorAll('.form-panel').forEach(p => p.classList.remove('active'));
+    /* show target panel */
+    document.getElementById('panel' + step).classList.add('active');
+
+    /* update step indicators */
+    document.querySelectorAll('.step').forEach((s, i) => {
+      s.classList.remove('active', 'done');
+      if (i + 1 === step)      s.classList.add('active');
+      else if (i + 1 < step)  s.classList.add('done');
+    });
+
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  /* ---- Category selection ---- */
+  function selectCategory(el, cat) {
+    document.querySelectorAll('.category-card').forEach(c => c.classList.remove('selected'));
+    el.classList.add('selected');
+    state.category = cat;
+
+    /* Build product options for step 2 */
+    const items = catalog[cat] || [];
+    document.getElementById('productOptions').innerHTML = items.map(p => `
+      <div class="product-option" onclick="selectProduct(this, '${p.name}', '${p.price}')">
+        <div class="opt-icon">${p.icon}</div>
+        <div class="opt-info">
+          <h4>${p.name}</h4>
+          <p>${p.desc}</p>
+        </div>
+        <div class="opt-price">${p.price}</div>
+        <div class="radio-dot"></div>
+      </div>
+    `).join('');
+
+    /* Reset model selection */
+    state.model = '';
+    state.price = '';
+  }
+
+  /* ---- Product selection ---- */
+  function selectProduct(el, name, price) {
+    document.querySelectorAll('.product-option').forEach(o => o.classList.remove('selected'));
+    el.classList.add('selected');
+    state.model = name;
+    state.price = price;
+  }
+
+  /* ---- Color toggle ---- */
+  function toggleColor(el) {
+    el.classList.toggle('selected');
+  }
+
+  /* ---- Size selection ---- */
+  function selectSize(el) {
+    document.querySelectorAll('.size-btn').forEach(s => s.classList.remove('selected'));
+    el.classList.add('selected');
+  }
+
+  /* ---- Fill summary ---- */
+  function fillSummary(prenom, tel) {
+    const nom    = document.getElementById('nom').value.trim();
+    const email  = document.getElementById('email').value.trim();
+    const size   = document.querySelector('.size-btn.selected');
+
+    document.getElementById('sum-cat').textContent     = state.category.charAt(0).toUpperCase() + state.category.slice(1);
+    document.getElementById('sum-model').textContent   = state.model;
+    document.getElementById('sum-client').textContent  = prenom + (nom ? ' ' + nom : '');
+    document.getElementById('sum-contact').textContent = tel + (email ? ' | ' + email : '');
+    document.getElementById('sum-size').textContent    = size ? size.textContent : 'M';
+    document.getElementById('sum-price').textContent   = state.price || 'Sur devis';
+  }
+
+  /* ---- Submit ---- */
+  function submitOrder() {
+    /* Hide all panels and steps bar */
+    document.querySelectorAll('.form-panel').forEach(p => { p.style.display = 'none'; });
+    document.getElementById('stepsBar').style.display = 'none';
+    document.getElementById('successScreen').classList.add('show');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  /* Lightbox removed - photos now link to Pinterest */
+  /* ---- Preselect from gallery ---- */
+  function preselectOrder(cat, model) {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    setTimeout(() => {
+      nextStep(1);
+      document.querySelectorAll('.category-card').forEach(card => {
+        const oc = card.getAttribute('onclick') || '';
+        if (oc.includes(cat.replace(/&[a-z]+;/g, ''))) {
+          selectCategory(card, cat.replace(/&[a-z]+;/g, ''));
+        }
+      });
+    }, 500);
+  }
+
+</script>
+
+</body>
+</html>
